@@ -69,11 +69,11 @@ function unfold(){
  }
  old.set(p)
  for(let k of [-1,1]){
- for(let y of [7,28,51,73])tails.push([id(32+k*32,y),k*9,Math.sin(y)*5])
+ for(let y of [7,28,51,73])tails.push([id(32+k*32,y),k*(8+2*Math.cos(y*k+k)),Math.sin(y)*5])
  for(let x of [15,46])tails.push([id(x,40+k*40),Math.sin(x)*6,k*7])
  }
- if(crop.hidden)tails.push([id(39,48),12,4])
- ticks=35;cord.style.cursor='grab'
+ if(crop.hidden)tails.push([id(38,53),12,4])
+ ticks=4;cord.style.cursor='grab'
 }
 reset.onclick=unfold;hold.onclick=()=>{locked=!locked;hold.setAttribute('aria-pressed',locked);if(!locked){pins.clear();ticks=90}}
 function step(){
@@ -83,7 +83,7 @@ function step(){
  }
  for(let i=0;i<p.length;i+=3){
  let friction=p[i+2]<.08?.33:.962
- for(let j=i;j<i+3;j++){let v=p[j]-old[j];old[j]=p[j];if(w[i])p[j]+=v*friction-(j===i+2?.039:0)}
+ for(let j=i;j<i+3;j++){let v=p[j]-old[j];old[j]=p[j];if(w[i])p[j]+=v*friction-(j===i+2?.022:0)}
  }
  // Adapted from Matthias Müller's distance constraints, with alternating sweeps.
  for(let pass=0;pass<6;pass++){
@@ -95,7 +95,7 @@ function step(){
  for(let i=2;i<p.length;i+=3)p[i]=Math.max(0,p[i])
  }
 }
-function path([i,a,b],t){let q=Math.sin(t*6.28)*.21
+function path([i,a,b],t){let q=Math.sin(t*(5.7+1.9*Math.sin(i)))*(.17+.06*Math.cos(i))
  return [p[i]+a*t-b*q,p[i+1]+b*t+a*q]}
 function draw(){
  if(!ready)return
